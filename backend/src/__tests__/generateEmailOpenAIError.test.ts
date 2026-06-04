@@ -4,6 +4,8 @@ import * as fc from 'fast-check';
 import { Request, Response, NextFunction } from 'express';
 import { OpenAIError } from 'openai';
 
+// Mock the OpenAI config so the SDK doesn't throw at module load time (no real API key needed)
+jest.mock('../config/openai', () => ({ openai: {} }));
 // Mock the Quote model and AI service before importing the controller
 jest.mock('../models/Quote');
 jest.mock('../services/ai');

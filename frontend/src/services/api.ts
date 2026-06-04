@@ -1,8 +1,14 @@
+import Constants from 'expo-constants';
+
 import { Quote, QuoteInput } from '../types/quote';
 
-const API_URL = 'http://localhost:3000';
+const API_URL: string = Constants.expoConfig?.extra?.apiUrl ?? '';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  if (!API_URL) {
+    throw new Error('API URL is not configured. Please set API_URL.');
+  }
+
   const res = await fetch(`${API_URL}${path}`, {
     headers: { 'Content-Type': 'application/json' },
     ...options,
@@ -44,6 +50,16 @@ export const api = {
 
   exportPdf: (id: string) =>
     request<{ url: string }>(`/quotes/${id}/export-pdf`, {
+      method: 'POST',
+    }),
+
+  generateEmail: (id: string) =>
+    request<{ email: string }>(`/quotes/${id}/generate-email`, {
+      method: 'POST',
+    }),
+
+  duplicateQuote: (id: string) =>
+    request<Quote>(`/quotes/${id}/duplicate`, {
       method: 'POST',
     }),
 };

@@ -4,6 +4,8 @@ import * as fc from 'fast-check';
 import { Request, Response, NextFunction } from 'express';
 
 // Mock dependencies before importing the controller
+jest.mock('../config/openai', () => ({ openai: {} }));
+jest.mock('../services/ai');
 jest.mock('../models/Quote');
 jest.mock('../services/pdf');
 jest.mock('../services/storage');

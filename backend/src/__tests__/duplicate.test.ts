@@ -9,7 +9,11 @@ import mongoose from 'mongoose';
  * Property-based tests — see design.md Correctness Properties section
  */
 
-// We mock the Quote model before importing the controller
+// Mock the OpenAI config so the SDK doesn't throw at module load time
+jest.mock('../config/openai', () => ({ openai: {} }));
+// Mock the AI service so it isn't evaluated at import time
+jest.mock('../services/ai');
+// Mock the Quote model before importing the controller
 jest.mock('../models/Quote');
 
 import { Quote } from '../models/Quote';
