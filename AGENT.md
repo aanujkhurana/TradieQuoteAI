@@ -77,3 +77,24 @@ Every PR must include:
 
 Ship first.
 
+---
+
+## Git Workflow
+
+* Commit and push after each major implementation wave (backend wiring, frontend screens, tests)
+* Always push to a feature branch — never directly to `main`
+* Branch naming: `feat/<short-description>` or `chore/<short-description>`
+* Commit message format: `feat: <what was done>` or `chore: <what was done>`
+* Each commit should represent a coherent, working chunk — not a half-finished state
+* After pushing, confirm the branch is up to date with `git status`
+
+### When to Commit
+
+Commit at these natural checkpoints during spec task execution:
+
+1. After backend infrastructure is wired (env validation, DB connection, routes, error middleware)
+2. After new backend endpoints are added and tested (generateEmail, duplicate)
+3. After frontend API service and config are updated
+4. After each frontend screen is wired with real data
+5. After all tests pass (final checkpoint)
+
